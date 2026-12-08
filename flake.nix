@@ -50,8 +50,16 @@
             default = pkgs.callPackage ./nix/package.nix { };
           }
           // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
-            image = inputs'.nix2container.packages.nix2container.buildImage {
+            image = inputs'.nix2container.packages.nix2container.buildImage rec {
               name = "ghcr.io/unmango/backstage";
+              copyToRoot = pkgs.runCommand "tmp" { } "mkdir -p $out/tmp";
+              perms = [
+                {
+                  path = copyToRoot;
+                  regex = "/tmp";
+                  mode = "1777";
+                }
+              ];
               config = {
                 Entrypoint = [ (lib.getExe self'.packages.default) ];
                 ExposedPorts."7007/tcp" = { };
