@@ -18,6 +18,21 @@ make build   # nix build .#
 make check   # nix flake check
 make fmt     # nix fmt (treefmt)
 make update  # nix flake update
+yarn start   # run the frontend and backend locally
+```
+
+`nix build .#image` builds the container image, and `nix run .#image.copyToRegistry` pushes it.
+
+## Dependencies
+
+Yarn's default `enableScripts: false` stands, so a package whose install script the app needs is listed under `dependenciesMeta` in `package.json` with `built: true`.
+Today that is only `better-sqlite3`, the local development database.
+
+`nix/package.nix` fetches every package in `yarn.lock` into a fixed-output derivation, so any change to `yarn.lock` needs two files refreshed before the build passes:
+
+```sh
+yarn-berry-fetcher missing-hashes yarn.lock > missing-hashes.json
+yarn-berry-fetcher prefetch yarn.lock missing-hashes.json  # the new hash in nix/package.nix
 ```
 
 ## Agent skills
