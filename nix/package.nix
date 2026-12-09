@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
   missingHashes = ../missing-hashes.json;
   offlineCache = yarn-berry.fetchYarnBerryDeps {
     inherit (finalAttrs) src missingHashes;
-    hash = "sha256-QSlf+ROXOAXb/fZAjB2geT1xnXLILGoapUIY4cgehrc=";
+    hash = "sha256-6/dH0drk+op+3+022N6/dolWrbWwvAIskTu7/5ZMWG4=";
   };
 
   nativeBuildInputs = [
