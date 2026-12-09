@@ -14,5 +14,27 @@ backend:
       user: ${POSTGRES_USER}
       password: ${POSTGRES_PASSWORD}
 
+auth:
+  environment: production
+  session:
+    secret: ${AUTH_SESSION_SECRET}
+  providers:
+    oidc:
+      production:
+        metadataUrl: https://auth.thecluster.io/realms/thecluster/.well-known/openid-configuration
+        clientId: backstage
+        clientSecret: ${KEYCLOAK_CLIENT_SECRET}
+        signIn:
+          resolvers:
+            - resolver: emailMatchingUserEntityProfileEmail
+
 catalog:
   locations: []
+  providers:
+    keycloakOrg:
+      default:
+        baseUrl: http://keycloak-http.keycloak.svc
+        loginRealm: thecluster
+        realm: thecluster
+        clientId: backstage
+        clientSecret: ${KEYCLOAK_CLIENT_SECRET}
