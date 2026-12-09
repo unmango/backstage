@@ -2,3 +2,10 @@
 *.local
 .direnv/
 bin/
+node_modules/
+.yarn/*
+!.yarn/patches
+.pnp.*
+dist/
+dist-types/
+*.local.yaml

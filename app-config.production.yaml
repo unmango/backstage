@@ -1,0 +1,18 @@
+app:
+  baseUrl: https://backstage.thecluster.io
+
+backend:
+  baseUrl: https://backstage.thecluster.io
+  listen: ':7007'
+  cors:
+    origin: https://backstage.thecluster.io
+  database:
+    client: pg
+    connection:
+      host: ${POSTGRES_HOST}
+      port: ${POSTGRES_PORT}
+      user: ${POSTGRES_USER}
+      password: ${POSTGRES_PASSWORD}
+
+catalog:
+  locations: []

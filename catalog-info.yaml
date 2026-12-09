@@ -1,0 +1,11 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: backstage
+  description: Backstage developer portal for thecluster
+  annotations:
+    github.com/project-slug: unmango/backstage
+spec:
+  type: website
+  owner: unmango
+  lifecycle: experimental
