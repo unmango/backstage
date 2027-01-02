@@ -34,7 +34,7 @@
     "plugins/*"
   ],
   "devDependencies": {
-    "@backstage/cli": "^0.36.8",
+    "@backstage/cli": "^0.37.0",
     "@backstage/cli-defaults": "^0.1.8",
     "@jest/environment-jsdom-abstract": "^30.5.0",
     "@types/jest": "^30.0.0",
@@ -45,7 +45,7 @@
     "typescript": "~5.9.0"
   },
   "resolutions": {
-    "@yarnpkg/core": "4.9.1",
+    "@yarnpkg/core": "4.9.3",
     "@types/react": "^18",
     "@types/react-dom": "^18"
   },
@@ -59,7 +59,7 @@
       "prettier --write"
     ]
   },
-  "packageManager": "yarn@4.14.1",
+  "packageManager": "yarn@4.19.0",
   "dependenciesMeta": {
     "better-sqlite3": {
       "built": true
